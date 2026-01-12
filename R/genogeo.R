@@ -29,12 +29,13 @@ shiny_result <- function(profile, df, CI = 0.95, min_n = 75, grouping = "pop", s
   df_profile <- inner_join(df, profile, by = join_by)
   ## filter in the number of individuals in each population
   df_profile <- df_profile %>% filter(n >= (2*min_n)) %>%  ## min_n is mininum number of individuals, n is 2*individuals
-    group_by_(.dots = group_vars)
+    group_by(pick(all_of(group_vars)))
   if(nrow(df_profile)==0) return(NULL)
   ##
   if(any(grepl("hulls", names(df_profile)))){
-    hulls <- df_profile %>% select_(.dots = c(group_vars, grep("hull", names(.), value = TRUE))) %>% 
-      distinct_(.dots = group_vars, .keep_all = TRUE)
+    hull_cols <- c(group_vars, grep("hull", names(df_profile), value = TRUE))
+    hulls <- df_profile %>% select(all_of(hull_cols)) %>%
+      distinct(pick(all_of(group_vars)), .keep_all = TRUE)
   }
   ## Compute the scores per population/meta 
   scores <- scores_pop(profile = df_profile, CI = CI, tilt = tilt, ...)
@@ -47,7 +48,7 @@ shiny_result <- function(profile, df, CI = 0.95, min_n = 75, grouping = "pop", s
     ) %>% 
     arrange(z_score)
   if(is.null(select)) select <- names(scores)
-  scores <- scores %>% select_(.dots = select)
+  scores <- scores %>% select(all_of(select))
   if(grouping == "pop") scores <- scores %>% left_join(df_meta, by = names(.)[1:2])
   scores <- scores %>% select(which(purrr::map_chr(., class) == "character"), everything())
   if(any(grepl("hulls", names(df_profile)))) scores <- scores %>% inner_join(hulls, by = group_vars)

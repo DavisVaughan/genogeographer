@@ -23,7 +23,7 @@ rand_profile <- function(df, grouping = "pop", population = NULL, n = FALSE, kee
   if(grouping == "meta") df <- df %>% rename(pop = meta)
   ## 
   if(!is.null(population)){
-    if(any(population %in% df$pop)) df <- filter_(df, .dots = paste0("pop == '", population,"'"))
+    if(any(population %in% df$pop)) df <- filter(df, .data[["pop"]] == population)
     else cat(paste0("Population: '",population,"' is not in database with grouping '",grouping,"'"))
   } 
   else{

@@ -107,8 +107,8 @@ profile_admix <- function(x0, df, hyp = NULL, grouping = "meta", return_all = FA
   ## 
   if(length(hyp) != 2 | is.list(hyp)) stop("'hyp' needs to be a vector of length 2")
   grouping_ <- quo(!!sym(grouping))
-  df <- df %>% select(starts_with(grouping)) %>% select(grouping, ends_with("data")) %>% 
-    distinct_(.dots = grouping, .keep_all = TRUE) %>% 
+  df <- df %>% select(starts_with(grouping)) %>% select(all_of(grouping), ends_with("data")) %>%
+    distinct(pick(all_of(grouping)), .keep_all = TRUE) %>%
     filter(!!grouping_ %in% hyp)
   grouping_data <- grep(pattern = "_data", x = names(df), value = TRUE)
   if(nrow(df) == 0) stop(paste("No",grouping,"matches",paste(hyp, collapse = " and ")))

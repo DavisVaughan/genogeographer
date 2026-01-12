@@ -100,22 +100,26 @@ score_add_df <- function(db, grouping = "pop", .out_of_place = NULL){
       
     }
     else db <- db %>% mutate(out_of_place = FALSE)
-    db <- db %>% 
-      select_(.dots = append(names(db), "out_of_place", grep("locus",names(db))-1))
+    locus_pos <- grep("locus", names(db))
+    insert_pos <- if(length(locus_pos) > 0) locus_pos[1] - 1 else length(names(db))
+    new_order <- c(names(db)[seq_len(insert_pos)], "out_of_place", names(db)[setdiff(seq_along(names(db)), seq_len(insert_pos))])
+    db <- db %>%
+      select(all_of(new_order))
   }
   if(grouping %in% c("meta", "cluster")){
-    db <- db %>% filter(x0 == X0, x0==0) %>% 
-      select_(.dots = vars(meta:x1, grouping)) %>% 
-      mutate(n_ = ifelse(out_of_place, 0, n)) %>% 
-      group_by_(.dots = c(grouping, "locus", "main_allele", "other_allele")) %>% 
+    db <- db %>% filter(x0 == X0, x0==0) %>%
+      select(meta:x1, all_of(grouping)) %>%
+      mutate(n_ = ifelse(out_of_place, 0, n)) %>%
+      group_by(pick(all_of(c(grouping, "locus", "main_allele", "other_allele")))) %>%
       summarise(
         out_of_place = out_of_place[1],
         lat = weighted.mean(lat, w = n_, na.rm = TRUE),
         lon = weighted.mean(lon, w = n_, na.rm = TRUE),
         n = sum(n),
-        x1 = sum(x1)
-      ) %>% ungroup() %>% 
-      select_(.dots = vars(grouping, n, lat:lon, out_of_place, locus:x1))
+        x1 = sum(x1),
+        .groups = "drop"
+      ) %>%
+      select(all_of(grouping), n, lat:lon, out_of_place, locus:x1)
   }
   ## X0 and X1 are relevant for simulations
   dd <- crossing(db, x0 = 0:2, X0 = 0:2) %>% 

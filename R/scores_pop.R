@@ -30,8 +30,8 @@ scores_pop <- function(profile, CI=0.95, tilt = FALSE, tilt_interval = c(0.001, 
     AIMs_result_tilt <- AIMs_result %>% 
       filter(between(p_value, tilt_interval[1], tilt_interval[2]))
     if(nrow(AIMs_result_tilt) == 0){ return(AIMs_result) }## break out of tilting
-    profile_tilt <- semi_join(profile, AIMs_result_tilt, by = group_vars(profile)) %>% 
-      group_by_(.dots = group_vars(profile)) %>% nest(.key = "data")
+    profile_tilt <- semi_join(profile, AIMs_result_tilt, by = group_vars(profile)) %>%
+      group_by(pick(all_of(group_vars(profile)))) %>% nest(data = -all_of(group_vars(profile)))
     ## if(brow) browser()
     AIMs_result_tilt <- profile_tilt %>% rowwise() %>% 
       mutate(p_value_tilt = with(data, exponent_tilt(x0 = x0, x1 = x1, n = n, B = tilt_n, p_limit = tilt_interval[2]))) %>% 

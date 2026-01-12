@@ -31,11 +31,11 @@ profile_AA_x0 <- function(AA_profile, df, select = c("locus", "x0"), keep_droppe
       x0 = (A1==main_allele) + (A2==main_allele),
       n2_x0 = (A1==other_allele) + (A2==other_allele)
       )
-  profile_drop <- bind_rows(profile_drop, filter(profile_x0, x0 + n2_x0 != 2)) %>% 
-    select_(.dots = select)
-  profile_x0 <- profile_x0 %>% 
-    filter(x0 + n2_x0 == 2) %>% 
-    select_(.dots = select)
+  profile_drop <- bind_rows(profile_drop, filter(profile_x0, x0 + n2_x0 != 2)) %>%
+    select(all_of(select))
+  profile_x0 <- profile_x0 %>%
+    filter(x0 + n2_x0 == 2) %>%
+    select(all_of(select))
   if(!keep_dropped) return(profile_x0)
   list(profile_x0 = profile_x0, profile_drop = profile_drop)
 }
