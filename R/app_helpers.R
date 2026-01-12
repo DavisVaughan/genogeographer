@@ -21,7 +21,7 @@ result_table <- function(result, .filter = NULL, flat = FALSE, lr_listed = ""){
   ## build fixes : end ##
   if (is.null(result)) return(NULL)
   hull_column <- grep(pattern = "^hull", x = names(result))
-  if(length(hull_column)>0){ result <- result %>% select_(.dots = -hull_column) }
+  if(length(hull_column)>0){ result <- result %>% select(-all_of(hull_column)) }
   result <- result %>% ## mutate(n = n/2) %>% 
     mutate_if(is.numeric, funs(round(.,3))) %>% 
     rename(
@@ -36,7 +36,7 @@ result_table <- function(result, .filter = NULL, flat = FALSE, lr_listed = ""){
   row_colours <- rgba2rgb(row_colours_hex)
   ## print(row_colours)
   if(!is.null(.filter)){
-    result <- result %>% filter_(.dots = .filter)
+    result <- result %>% filter(!!rlang::sym(.filter))
   }
   result <- result %>% select(1:2, n:accept, -labs, -lat, -lon, -out_of_place)
   if(flat) return(kable(result))

@@ -9,9 +9,9 @@
 #'
 #' @docType package
 #' @name genogeographer
-#' @importFrom dplyr starts_with ends_with distinct distinct_ filter filter_ select select_ mutate mutate_ mutate_if mutate_at rename
-#' @importFrom dplyr top_n desc pull funs rowwise ungroup arrange arrange_ case_when bind_rows sample_n bind_cols
-#' @importFrom dplyr vars group_by group_by_ summarise n everything between group_vars slice
+#' @importFrom dplyr starts_with ends_with distinct filter select mutate mutate_if mutate_at rename
+#' @importFrom dplyr top_n desc pull funs rowwise ungroup arrange case_when bind_rows sample_n bind_cols
+#' @importFrom dplyr group_by summarise n everything between group_vars slice all_of across vars pick
 #' @importFrom dplyr full_join inner_join right_join anti_join semi_join left_join
 #' @importFrom forcats fct_reorder fct_inorder fct_rev
 #' @importFrom purrr map_lgl map_int map2
@@ -37,6 +37,6 @@
 #' @importFrom ggplot2 ggplot aes labs geom_point guides geom_polygon scale_colour_manual scale_shape_manual scale_fill_manual label_both xlim
 #' @importFrom ggplot2 geom_errorbarh scale_x_reverse map_data coord_cartesian theme_bw fortify theme element_blank geom_vline facet_grid element_rect
 #' @importFrom maps map
-#' @importFrom rlang quo sym set_names :=
+#' @importFrom rlang quo sym set_names := .data
 #' @importFrom grDevices col2rgb rgb
 NULL 

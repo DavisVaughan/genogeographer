@@ -17,8 +17,8 @@ LR_plot <- function(result = NULL, LR_list = NULL, rows = NULL, theme_ = theme_b
   if(!is.null(result) & is.null(LR_list)) LR_list <- LR_table(result_df = result, ...)
   else if(!is.null(LR_list)){
     if(is.null(result)) {
-      colour_den <- LR_list %>% select_(pop = .[1]) %>% mutate(colour_den = "#000000")
-      colour_num <- LR_list %>% select_(pop = .[1]) %>% mutate(colour_num = "#FFFFFF")
+      colour_den <- LR_list %>% select(pop = 1) %>% mutate(colour_den = "#000000")
+      colour_num <- LR_list %>% select(pop = 1) %>% mutate(colour_num = "#FFFFFF")
     }
     else{
       colour_den <- bar_colour(result[,c("logP", "accept", names(result)[1])]) %>% enframe(name = "pop", value = "colour_den")

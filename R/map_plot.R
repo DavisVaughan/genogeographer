@@ -105,8 +105,9 @@ convex_hulls <- function(db, grouping = "meta"){
   lat <- NULL
   ## build fixes : end ##
   grouping_ <- grep(grouping, names(db), value = TRUE)
-  db %>% 
-    select_("pop", "population", grouping_, "n", "lat", "lon", "out_of_place") %>% 
+  select_cols <- c("pop", "population", grouping_, "n", "lat", "lon", "out_of_place")
+  db %>%
+    select(all_of(select_cols)) %>%
     distinct() %>% 
     filter(!out_of_place) %>% select(-out_of_place) %>% 
     filter(!is.na(lat)) %>% 

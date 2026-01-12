@@ -233,8 +233,8 @@ server_fct <- function(input, output, session){
     if(col_return) return(NULL)
     ##
     if(input$col_locus == input$col_genotype) return(NULL)
-    profile <- profile %>% 
-      select_(locus = paste0("'",input$col_locus,"'"), genotype = paste0("'",input$col_genotype,"'")) %>%
+    profile <- profile %>%
+      select(locus = all_of(input$col_locus), genotype = all_of(input$col_genotype)) %>%
       extract(col = genotype, into = c("A1","A2"), regex = "(.{1})(.{1})", remove = TRUE) %>%
       arrange(locus)
     ## "-" fix
